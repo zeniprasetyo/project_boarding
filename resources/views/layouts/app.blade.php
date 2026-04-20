@@ -233,45 +233,71 @@
             color: #991b1b;
         }
         
-        /* Avatar */
-        .avatar-circle {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, var(--primary-color), #0a58ca);
+        /* Premium User Dropdown */
+        .user-dropdown-btn {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
             color: white;
-            border-radius: 50%;
+        }
+
+        .user-dropdown-btn:hover, .user-dropdown-btn:focus {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .user-dropdown-menu {
+            background: rgba(255, 255, 255, 0.8) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.4) !important;
+            border-radius: 16px !important;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+            padding: 8px !important;
+            min-width: 220px !important;
+            margin-top: 12px !important;
+        }
+
+        .user-dropdown-item {
+            border-radius: 10px !important;
+            padding: 10px 16px !important;
+            font-weight: 600 !important;
+            color: #374151 !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .user-dropdown-item:hover {
+            background: rgba(99, 102, 241, 0.1) !important;
+            color: #4f46e5 !important;
+            transform: translateX(4px);
+        }
+
+        .user-dropdown-divider {
+            margin: 8px 0 !important;
+            border-top: 1px solid rgba(0, 0, 0, 0.05) !important;
+        }
+
+        .user-avatar-small {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 600;
-            font-size: 1rem;
-            margin-right: 12px;
+            font-size: 1.1rem;
         }
-        
-        /* Animation */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .fade-in {
-            animation: fadeIn 0.5s ease-out;
-        }
-        
-        /* Loading */
-        .loading-spinner {
-            display: inline-block;
-            width: 1.5rem;
-            height: 1.5rem;
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid var(--primary-color);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
+
         /* Custom Styles */
         @stack('styles')
     </style>
@@ -384,26 +410,29 @@
             <div class="d-flex align-items-center ms-3">
                 {{-- User Info --}}
                 <div class="dropdown">
-                    <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                        <i class="fas fa-user-circle me-1"></i> {{ auth()->user()->name }}
-                        <span class="badge bg-light text-dark ms-1">
-                            @if(auth()->user()->hasRole('admin'))
-                                Admin
-                            @elseif(auth()->user()->hasRole('musyrif'))
-                                Musyrif
-                            @elseif(auth()->user()->hasRole('santri'))
-                                Santri
-                            @endif
-                        </span>
+                    <button class="user-dropdown-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <div class="user-avatar-small">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="d-none d-md-block text-start">
+                            <div class="fw-bold lh-1 small">{{ auth()->user()->name }}</div>
+                            <small class="opacity-75" style="font-size: 0.7rem;">
+                                @if(auth()->user()->hasRole('admin')) Admin @elseif(auth()->user()->hasRole('musyrif')) Musyrif @elseif(auth()->user()->hasRole('santri')) Santri @endif
+                            </small>
+                        </div>
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i> Profile</a></li>
-                        <li><hr class="dropdown-divider"></li>
+                    <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu">
                         <li>
-                            <form action="/logout" method="POST" class="dropdown-item p-0">
+                            <a class="dropdown-item user-dropdown-item" href="/profile">
+                                <i class="fas fa-user-circle text-primary"></i> Profil Saya
+                            </a>
+                        </li>
+                        <li><div class="user-dropdown-divider"></div></li>
+                        <li>
+                            <form action="/logout" method="POST" class="m-0">
                                 @csrf
-                                <button type="submit" class="btn btn-link text-decoration-none text-dark p-0 w-100 text-start">
-                                    <i class="fas fa-sign-out-alt me-2"></i> Logout
+                                <button type="submit" class="dropdown-item user-dropdown-item text-danger">
+                                    <i class="fas fa-sign-out-alt"></i> Keluar Sistem
                                 </button>
                             </form>
                         </li>
